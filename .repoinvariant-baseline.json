@@ -2,7 +2,7 @@
   "findings": [],
   "fingerprint_version": 1,
   "schema_version": 1,
-  "scope_digest": "sha256:3af1bf3669686e1f96cc14f4e99c4634fad7074b81dabcd26378066379b54a27",
+  "scope_digest": "sha256:7fb58fd9227ba76d0407b6fb661ef896e3d38ba261e664d6d70dc43c0c135151",
   "tool": {
     "name": "RepoInvariant",
     "version": "0.5.1"

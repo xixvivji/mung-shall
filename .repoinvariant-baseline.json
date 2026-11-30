@@ -1,0 +1,10 @@
+{
+  "findings": [],
+  "fingerprint_version": 1,
+  "schema_version": 1,
+  "scope_digest": "sha256:3af1bf3669686e1f96cc14f4e99c4634fad7074b81dabcd26378066379b54a27",
+  "tool": {
+    "name": "RepoInvariant",
+    "version": "0.5.1"
+  }
+}

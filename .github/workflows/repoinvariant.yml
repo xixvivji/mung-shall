@@ -25,12 +25,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Audit repository contracts
-        uses: xixvivji/RepoInvariant@ea489aa32cba6eb31760070eecde543726a91caf # v0.4.0
+        uses: xixvivji/RepoInvariant@f9403a4bfcd2f70731415056cedbeded72d856f7 # baseline prune
         with:
           path: .
           format: sarif
           output: repoinvariant-report.sarif
           fail-on: error
+          baseline: .repoinvariant-baseline.json
+          strict: "true"
           no-env: "true"
           no-features: "true"
           no-versions: "false"

@@ -1,7 +1,6 @@
 version: 1
 
-# Start the public canary with the repository's explicit Java boundary. Environment
-# and feature contracts can be enabled independently after their canonical manifests exist.
+# Check the Java backend and the Node.js frontend build against their declared majors.
 versions:
   java:
     expected: "17"
@@ -17,6 +16,15 @@ versions:
     ignore: []
     required:
       - gradle
+      - dockerfiles
+  node:
+    expected: "20"
+    version_files:
+      - frontend/.nvmrc
+      - frontend/.node-version
+    dockerfiles:
+      - frontend/Dockerfile
+    required:
       - dockerfiles
 
 rules:

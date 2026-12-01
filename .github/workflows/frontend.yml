@@ -1,0 +1,76 @@
+name: Frontend
+
+on:
+  pull_request:
+    branches: [master, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend.yml"
+  push:
+    branches: [master, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the production bundle
+        run: npm run build
+
+  container-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the frontend image
+        run: docker build --tag mung-shall-frontend:ci frontend
+      - name: Serve the packaged bundle on container loopback
+        shell: bash
+        run: |
+          docker run --rm --network none --entrypoint sh mung-shall-frontend:ci -ec '
+            printf "%s\n" \
+              "events {}" \
+              "http {" \
+              "  include /etc/nginx/mime.types;" \
+              "  server {" \
+              "    listen 127.0.0.1:8080;" \
+              "    root /usr/share/nginx/html;" \
+              "    location / { try_files \$uri /index.html; }" \
+              "  }" \
+              "}" > /tmp/frontend-smoke.conf
+            nginx -c /tmp/frontend-smoke.conf
+
+            base=http://127.0.0.1:8080
+            wget -qO /tmp/home.html "$base/"
+            asset=$(sed -n "s|.*src=\"\(/assets/[^\"]*\.js\)\".*|\1|p" /tmp/home.html)
+            test -n "$asset"
+            wget -qO /tmp/frontend.js "$base$asset"
+            test -s /tmp/frontend.js
+            wget -qO /tmp/deep-link.html "$base/__ci_spa_route__"
+            cmp /tmp/home.html /tmp/deep-link.html
+          '

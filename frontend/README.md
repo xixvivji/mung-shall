@@ -5,7 +5,13 @@
 
   ## Running the code
 
-  Run `npm i` to install the dependencies.
+  Run these commands from `frontend/`:
 
-  Run `npm run dev` to start the development server.
-  
+  ```sh
+  nvm install
+  npm ci
+  npm run dev
+  ```
+
+  The version in `.nvmrc` is also used by the frontend CI workflow.
+  Run `npm run build` to build the production bundle.

@@ -1,11 +1,11 @@
-FROM node:20-alpine as builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 
 # 의존성 설치
-RUN npm install
+RUN npm ci --no-audit --no-fund
 
 # 소스 코드 전체 복사 및 빌드
 COPY . .

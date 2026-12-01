@@ -18,14 +18,18 @@ versions:
       - gradle
       - dockerfiles
   node:
-    expected: "20"
+    expected: "24"
     version_files:
       - frontend/.nvmrc
       - frontend/.node-version
     dockerfiles:
       - frontend/Dockerfile
+    workflows:
+      - .github/workflows/frontend.yml
     required:
+      - version_files
       - dockerfiles
+      - workflows
 
 rules:
   VER001: error

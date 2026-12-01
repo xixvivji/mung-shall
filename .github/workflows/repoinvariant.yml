@@ -25,13 +25,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Audit repository contracts
-        uses: xixvivji/RepoInvariant@8fe50e5eb75066be598d84045c3a095e3ce14f5c # Node.js contracts
+        uses: xixvivji/RepoInvariant@a97d577d4dbe0c452af332115ba393747a1b3010 # Stale baseline gate
         with:
           path: .
           format: sarif
           output: repoinvariant-report.sarif
           fail-on: error
           baseline: .repoinvariant-baseline.json
+          fail-on-stale-baseline: "true"
           strict: "true"
           no-env: "true"
           no-features: "true"

@@ -60,6 +60,7 @@ jobs:
               "  server {" \
               "    listen 127.0.0.1:8080;" \
               "    root /usr/share/nginx/html;" \
+              "    location /assets/ { try_files \$uri =404; }" \
               "    location / { try_files \$uri /index.html; }" \
               "  }" \
               "}" > /tmp/frontend-smoke.conf
@@ -71,6 +72,8 @@ jobs:
             test -n "$asset"
             wget -qO /tmp/frontend.js "$base$asset"
             test -s /tmp/frontend.js
+            missing_response=$(wget -SO /dev/null "$base/assets/__ci_missing__.js" 2>&1 || true)
+            printf "%s\n" "$missing_response" | grep -Eq "HTTP/[0-9.]+ 404"
             wget -qO /tmp/deep-link.html "$base/__ci_spa_route__"
             cmp /tmp/home.html /tmp/deep-link.html
           '

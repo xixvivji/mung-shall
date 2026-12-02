@@ -3,6 +3,13 @@
 유기견 입양 과정의 단절을 줄이기 위해 만든 AI 기반 입양 지원 플랫폼입니다.  
 설문 기반 추천, 훈련 영상 분석, 화상 상담을 하나의 서비스 흐름으로 연결했습니다.
 
+## 김지원의 기여
+
+- 설문 응답과 보호견 특성을 코사인 유사도로 비교하는 매칭 서비스를 구현했습니다. 반복 계산에는 Redis 캐시와 배치 작업을 적용했습니다. [매칭 서비스](https://github.com/xixvivji/mung-shall/blob/dae1c67c60346e5ecfe7252b3596df0294b312a4/backend/src/main/java/com/example/backend/service/recommendation/matching/MatchingService.java)
+- 배포 환경에서 화상 상담이 끊기는 경로를 추적했습니다. 앱 서버와 OpenVidu 미디어 서버를 나누고 프록시 경로와 포트 설정을 조정했습니다. [화상 연결 수정](https://github.com/xixvivji/mung-shall/commit/bfea65d9d5c951c3bf1478681cc585ba23ccc860)
+
+![보호견 입양을 시작하는 MUNG! 메인 화면 · 로컬 프론트엔드](<docs/images/service-home.webp>)
+
 ## 프로젝트 한눈에 보기
 - 기간: 2026.01 ~ 2026.02
 - 형태: 팀 프로젝트
@@ -14,11 +21,6 @@
 - 화상 상담: OpenVidu 기반 실시간 상담
 - 운영 자동화: Docker Compose + Jenkins 배포
 - 운영 관측: Prometheus + Grafana 모니터링
-
-## 내가 맡은 역할 
-- 인프라 및 배포 안정화
-- 백엔드 추천/매칭 파이프라인 구현
-
 
 ##  요약 (문제-해결-결과)
 ### 1) 실시간 상담 연결 안정화
